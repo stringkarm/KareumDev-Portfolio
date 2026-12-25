@@ -1,847 +1,243 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KareumDev — Karmelie Ann Canasa</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-:root {
-  --glass: rgba(255,255,255,0.05);
-  --glass-border: rgba(255,255,255,0.12);
-  --glass-hover: rgba(255,255,255,0.09);
-  --accent: #c084fc;
-  --accent2: #60a5fa;
-  --accent3: #f472b6;
-  --text: #f0f0f8;
-  --muted: rgba(240,240,248,0.5);
-  --muted2: rgba(240,240,248,0.3);
-  --bg: #080810;
-}
- 
-*{margin:0;padding:0;box-sizing:border-box;}
- 
-html{scroll-behavior:smooth;}
- 
-body{
-  background:var(--bg);
-  font-family:'DM Sans',sans-serif;
-  color:var(--text);
-  overflow-x:hidden;
-  min-height:100vh;
-}
- 
-/* ── Aurora background ── */
-.aurora{
-  position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(192,132,252,0.13) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 50% at 85% 10%, rgba(96,165,250,0.12) 0%, transparent 60%),
-    radial-gradient(ellipse 70% 60% at 50% 85%, rgba(244,114,182,0.10) 0%, transparent 60%),
-    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(192,132,252,0.08) 0%, transparent 50%);
-}
- 
-/* Moving aurora orbs */
-.orb{
-  position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;
-  animation:drift 20s ease-in-out infinite;
-}
-.orb1{width:500px;height:500px;background:rgba(192,132,252,0.07);top:-100px;left:-100px;animation-delay:0s;}
-.orb2{width:400px;height:400px;background:rgba(96,165,250,0.07);top:30%;right:-80px;animation-delay:-7s;}
-.orb3{width:350px;height:350px;background:rgba(244,114,182,0.06);bottom:-50px;left:30%;animation-delay:-14s;}
- 
-@keyframes drift{
-  0%,100%{transform:translate(0,0) scale(1);}
-  33%{transform:translate(40px,-30px) scale(1.05);}
-  66%{transform:translate(-30px,40px) scale(0.97);}
-}
- 
-/* ── Noise texture overlay ── */
-body::after{
-  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-  background-size:200px;opacity:.4;
-}
- 
-/* ── Nav ── */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  padding:18px 0;
-  background:rgba(8,8,16,0.5);
-  backdrop-filter:blur(20px);
-  border-bottom:1px solid rgba(255,255,255,0.06);
-  transition:all .4s;
-}
-nav.solid{background:rgba(8,8,16,0.85);}
-.nav-inner{max-width:1100px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;}
-.logo{
-  font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  text-decoration:none;letter-spacing:-0.5px;
-}
-.nav-links{display:flex;gap:2rem;list-style:none;}
-.nav-links a{
-  color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:400;
-  letter-spacing:.3px;transition:color .2s;position:relative;
-}
-.nav-links a::after{
-  content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;
-  background:linear-gradient(90deg,var(--accent),var(--accent2));
-  transition:width .3s;border-radius:2px;
-}
-.nav-links a:hover{color:var(--text);}
-.nav-links a:hover::after{width:100%;}
- 
-/* ── Sections ── */
-section{
-  position:relative;z-index:1;
-  max-width:1100px;margin:0 auto;padding:0 2rem;
-}
- 
-/* ── Hero ── */
-#hero{
-  min-height:100vh;display:flex;align-items:center;justify-content:center;
-  text-align:center;padding-top:5rem;
-}
-.hero-inner{max-width:760px;margin:0 auto;}
- 
-.avatar-wrap{
-  position:relative;display:inline-block;margin-bottom:2.5rem;
-}
-.avatar-ring{
-  position:absolute;inset:-12px;border-radius:50%;
-  background:conic-gradient(from 0deg, var(--accent), var(--accent2), var(--accent3), var(--accent));
-  animation:spin 6s linear infinite;
-  mask:radial-gradient(farthest-side, transparent calc(100% - 3px), white calc(100% - 2px));
-  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 3px), white calc(100% - 2px));
-}
-@keyframes spin{to{transform:rotate(360deg);}}
- 
-.avatar{
-  width:150px;height:150px;border-radius:50%;object-fit:cover;
-  border:3px solid rgba(255,255,255,0.1);
-  background:linear-gradient(135deg,rgba(192,132,252,0.3),rgba(96,165,250,0.3));
-  display:flex;align-items:center;justify-content:center;
-  font-size:4rem;font-family:'Syne',sans-serif;font-weight:800;
-  color:rgba(255,255,255,0.7);
-}
-.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;}
- 
-.hero-eyebrow{
-  display:inline-flex;align-items:center;gap:.5rem;
-  background:rgba(192,132,252,0.1);border:1px solid rgba(192,132,252,0.25);
-  border-radius:100px;padding:5px 16px;
-  font-size:.8rem;color:var(--accent);letter-spacing:.5px;margin-bottom:1.5rem;
-  font-weight:500;
-}
-.status-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite;}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.4);}50%{box-shadow:0 0 0 5px rgba(74,222,128,0);}}
- 
-.hero-name{
-  font-family:'Syne',sans-serif;font-weight:800;
-  font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-2px;
-  line-height:1.05;margin-bottom:1rem;
-}
-.gradient-text{
-  background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 50%,var(--accent3) 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-}
- 
-.hero-roles{
-  font-size:1.1rem;color:var(--muted);font-weight:300;margin-bottom:1.5rem;
-  letter-spacing:.2px;
-}
-.hero-roles span{color:rgba(240,240,248,0.75);font-weight:400;}
- 
-.hero-bio{
-  font-size:1rem;color:var(--muted);line-height:1.8;max-width:560px;margin:0 auto 2.5rem;
-}
- 
-.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem;}
- 
-.btn-primary{
-  padding:12px 32px;border-radius:100px;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));
-  color:#fff;font-weight:500;font-size:.95rem;
-  text-decoration:none;transition:all .3s;
-  border:none;cursor:pointer;letter-spacing:.2px;
-  box-shadow:0 0 30px rgba(192,132,252,0.25);
-}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(192,132,252,0.4);}
- 
-.btn-ghost{
-  padding:12px 32px;border-radius:100px;
-  background:var(--glass);border:1px solid var(--glass-border);
-  color:var(--text);font-weight:400;font-size:.95rem;
-  text-decoration:none;transition:all .3s;cursor:pointer;
-  backdrop-filter:blur(10px);
-}
-.btn-ghost:hover{background:var(--glass-hover);transform:translateY(-2px);}
- 
-.social-row{display:flex;gap:1rem;justify-content:center;}
-.social-pill{
-  display:flex;align-items:center;gap:.5rem;
-  padding:8px 18px;border-radius:100px;
-  background:var(--glass);border:1px solid var(--glass-border);
-  color:var(--muted);font-size:.85rem;text-decoration:none;
-  transition:all .3s;backdrop-filter:blur(10px);
-}
-.social-pill i{font-size:.9rem;}
-.social-pill:hover{background:var(--glass-hover);color:var(--text);transform:translateY(-2px);border-color:rgba(255,255,255,0.2);}
- 
-/* ── Section headings ── */
-.section-wrap{padding:7rem 0;}
-.section-head{text-align:center;margin-bottom:4rem;}
-.section-label{
-  font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);
-  margin-bottom:.75rem;font-weight:500;
-}
-.section-title{
-  font-family:'Syne',sans-serif;font-weight:700;
-  font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-1px;
-  line-height:1.15;
-}
-.section-title .dim{color:var(--muted2);}
- 
-/* ── Glass card base ── */
-.glass-card{
-  background:var(--glass);
-  border:1px solid var(--glass-border);
-  border-radius:20px;
-  backdrop-filter:blur(20px);
-  transition:all .4s cubic-bezier(.175,.885,.32,1.1);
-  position:relative;overflow:hidden;
-}
-.glass-card::before{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(255,255,255,0.04) 0%,transparent 60%);
-  pointer-events:none;
-}
-.glass-card:hover{
-  background:var(--glass-hover);
-  border-color:rgba(192,132,252,0.3);
-  transform:translateY(-6px);
-  box-shadow:0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(192,132,252,0.1), inset 0 1px 0 rgba(255,255,255,0.1);
-}
- 
-/* ── Projects ── */
-.projects-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
-  gap:1.5rem;
-}
-.project-card{padding:2rem;}
-.proj-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.2rem;}
-.proj-icon{
-  width:48px;height:48px;border-radius:14px;
-  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
-  border:1px solid var(--glass-border);
-}
-.proj-links{display:flex;gap:.5rem;}
-.proj-link{
-  width:34px;height:34px;border-radius:10px;
-  display:flex;align-items:center;justify-content:center;
-  background:rgba(255,255,255,0.05);border:1px solid var(--glass-border);
-  color:var(--muted);text-decoration:none;font-size:.9rem;
-  transition:all .2s;
-}
-.proj-link:hover{background:rgba(192,132,252,0.15);color:var(--accent);border-color:rgba(192,132,252,0.3);}
-.proj-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:.5rem;letter-spacing:-.3px;}
-.proj-desc{color:var(--muted);font-size:.88rem;line-height:1.7;margin-bottom:1.2rem;}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;}
-.tag{
-  padding:4px 12px;border-radius:100px;font-size:.75rem;font-weight:500;
-  background:rgba(192,132,252,0.1);border:1px solid rgba(192,132,252,0.2);
-  color:rgba(192,132,252,0.9);
-}
-.tag.blue{background:rgba(96,165,250,0.1);border-color:rgba(96,165,250,0.2);color:rgba(96,165,250,0.9);}
-.tag.pink{background:rgba(244,114,182,0.1);border-color:rgba(244,114,182,0.2);color:rgba(244,114,182,0.9);}
-.tag.green{background:rgba(74,222,128,0.1);border-color:rgba(74,222,128,0.2);color:rgba(74,222,128,0.9);}
- 
-/* featured project span */
-.featured-project{
-  grid-column:1/-1;
-  display:grid;grid-template-columns:1fr 1fr;gap:0;
-  overflow:hidden;border-radius:20px;
-}
-.feat-left{padding:2.5rem;display:flex;flex-direction:column;justify-content:space-between;}
-.feat-badge{
-  display:inline-flex;align-items:center;gap:.4rem;
-  background:rgba(192,132,252,0.12);border:1px solid rgba(192,132,252,0.25);
-  border-radius:100px;padding:4px 14px;font-size:.75rem;color:var(--accent);
-  margin-bottom:1.2rem;width:fit-content;
-}
-.feat-right{
-  background:linear-gradient(135deg,rgba(192,132,252,0.08),rgba(96,165,250,0.06));
-  display:flex;align-items:center;justify-content:center;padding:2rem;
-  border-left:1px solid var(--glass-border);min-height:220px;
-}
-.feat-preview{
-  width:100%;max-width:280px;border-radius:12px;overflow:hidden;
-  border:1px solid rgba(255,255,255,0.1);background:rgba(8,8,16,0.7);
-  font-size:.75rem;color:var(--muted);
-}
-.feat-preview-bar{
-  background:rgba(255,255,255,0.05);padding:8px 12px;
-  display:flex;align-items:center;gap:6px;border-bottom:1px solid rgba(255,255,255,0.06);
-}
-.dot{width:8px;height:8px;border-radius:50%;}
-.feat-preview-body{padding:14px 16px;line-height:1.8;}
- 
-/* ── Skills ── */
-.skills-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
-  gap:1.2rem;
-}
-.skill-card{padding:1.8rem;}
-.skill-icon{
-  width:44px;height:44px;border-radius:12px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:1.2rem;margin-bottom:1.2rem;
-  background:linear-gradient(135deg,rgba(192,132,252,0.15),rgba(96,165,250,0.1));
-  border:1px solid rgba(192,132,252,0.2);
-}
-.skill-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.4rem;}
-.skill-tools{color:var(--muted);font-size:.83rem;line-height:1.6;}
- 
-/* ── Contact ── */
-.contact-grid{
-  display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:start;
-}
-.contact-left{}
-.contact-tagline{
-  font-family:'Syne',sans-serif;font-weight:700;
-  font-size:clamp(1.8rem,3vw,2.8rem);letter-spacing:-1.5px;
-  line-height:1.15;margin-bottom:1rem;
-}
-.contact-sub{color:var(--muted);line-height:1.8;margin-bottom:2rem;font-size:.95rem;}
-.contact-methods{display:flex;flex-direction:column;gap:.8rem;}
-.contact-method{
-  display:flex;align-items:center;gap:1rem;
-  padding:1rem 1.2rem;border-radius:14px;
-  background:var(--glass);border:1px solid var(--glass-border);
-  text-decoration:none;color:var(--text);
-  transition:all .3s;
-}
-.contact-method:hover{background:var(--glass-hover);transform:translateX(6px);border-color:rgba(192,132,252,0.3);}
-.cm-icon{
-  width:38px;height:38px;border-radius:10px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:.95rem;flex-shrink:0;
-}
-.cm-label{font-size:.75rem;color:var(--muted);margin-bottom:1px;}
-.cm-value{font-size:.9rem;font-weight:500;}
- 
-.contact-right .glass-card{padding:2rem;}
-.contact-form-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:1.5rem;}
-.form-row{margin-bottom:1.2rem;}
-.form-row label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.5rem;letter-spacing:.3px;}
-.form-row input, .form-row textarea{
-  width:100%;background:rgba(255,255,255,0.04);
-  border:1px solid rgba(255,255,255,0.1);border-radius:12px;
-  padding:12px 16px;color:var(--text);font-family:'DM Sans',sans-serif;
-  font-size:.9rem;transition:all .2s;resize:none;
-}
-.form-row input:focus, .form-row textarea:focus{
-  outline:none;border-color:rgba(192,132,252,0.4);
-  background:rgba(192,132,252,0.05);
-  box-shadow:0 0 0 3px rgba(192,132,252,0.08);
-}
-.form-row input::placeholder, .form-row textarea::placeholder{color:var(--muted2);}
- 
-/* ── Footer ── */
-footer{
-  position:relative;z-index:1;text-align:center;
-  padding:3rem 2rem;border-top:1px solid rgba(255,255,255,0.06);
-  color:var(--muted2);font-size:.82rem;
-}
-footer span{color:var(--muted);}
- 
-/* ── Scroll to top ── */
-#scrollTop{
-  position:fixed;bottom:2rem;right:2rem;z-index:200;
-  width:44px;height:44px;border-radius:50%;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));
-  border:none;color:#fff;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  opacity:0;pointer-events:none;transition:all .3s;font-size:.9rem;
-  box-shadow:0 4px 20px rgba(192,132,252,0.35);
-}
-#scrollTop.show{opacity:1;pointer-events:all;}
-#scrollTop:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(192,132,252,0.5);}
- 
-/* ── Scroll reveal ── */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s cubic-bezier(.16,1,.3,1), transform .65s cubic-bezier(.16,1,.3,1);}
-.reveal.show{opacity:1;transform:translateY(0);}
- 
-/* ── Divider ── */
-.divider{border:none;border-top:1px solid rgba(255,255,255,0.06);margin:0;}
- 
-/* ── Responsive ── */
-@media(max-width:768px){
-  .nav-links{display:none;}
-  .featured-project{grid-template-columns:1fr;}
-  .feat-right{display:none;}
-  .contact-grid{grid-template-columns:1fr;}
-  .hero-name{font-size:2.4rem;}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KareumDev — Karmelie Ann Canasa | Graphic Designer &amp; Software Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
- 
-<div class="aurora"></div>
-<div class="orb orb1"></div>
-<div class="orb orb2"></div>
-<div class="orb orb3"></div>
- 
-<!-- Nav -->
-<nav id="navbar">
-  <div class="nav-inner">
-    <a href="#hero" class="logo">KareumDev</a>
-    <ul class="nav-links">
-      <li><a href="#hero">Home</a></li>
-      <li><a href="#projects">Work</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
- 
-<!-- Hero -->
-<section id="hero">
-  <div class="avatar-wrap">
-    <div class="avatar-ring"></div>
-    <div class="avatar">
-        <img src="images/karms.jpg" alt="Karmelie Ann Canasa">
-    </div>
-   </div>
- 
- 
-    <h1 class="hero-name">
-      Karmelie Ann<br>
-      <span class="gradient-text">Canasa</span>
-    </h1>
- 
-    <p class="hero-roles">
-      <span>UI/UX Designer</span> · <span>Front-End Developer</span> · <span>Graphic Designer</span>
-    </p>
- 
-    <p class="hero-bio">
-      IT student at Asian College of Technology, crafting interfaces that feel as good as they look.
-      Graphic Designer at Responsible Gamers Society — blending code and creativity.
-    </p>
- 
-    <div class="hero-ctas">
-      <a href="CANASA_RESUME.pdf" download class="btn-primary">
-        <i class="fas fa-download" style="margin-right:.5rem;font-size:.85rem;"></i>Download Résumé
-      </a>
-      <a href="#projects" class="btn-ghost">View My Work</a>
-    </div>
- 
-    <div class="social-row">
-      <a href="https://github.com/stringkarm" target="_blank" class="social-pill">
-        <i class="fab fa-github"></i> GitHub
-      </a>
-      <a href="https://www.facebook.com/karmsjimin.canasa" target="_blank" class="social-pill">
-        <i class="fab fa-facebook"></i> Facebook
-      </a>
-      <a href="mailto:ccs.karmelieanncanasa@gmail.com" class="social-pill">
-        <i class="fas fa-envelope"></i> Email
-      </a>
-    </div>
-  </div>
-</section>
- 
-<hr class="divider">
- 
-<!-- Projects -->
-<section id="projects">
-  <div class="section-wrap">
-    <div class="section-head reveal">
-      <p class="section-label">Selected Work</p>
-      <h2 class="section-title">Projects I've <span class="dim">Built & Designed</span></h2>
-    </div>
- 
-    <div class="projects-grid">
- 
-      <!-- Featured: Portfolio -->
-      <div class="glass-card featured-project reveal">
-        <div class="feat-left">
-          <div>
-            <div class="feat-badge"><i class="fas fa-star" style="font-size:.7rem;"></i> Featured</div>
-            <h3 class="proj-title" style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;margin-bottom:.6rem;">Portfolio Website</h3>
-            <p class="proj-desc" style="font-size:.92rem;max-width:400px;">
-              This very site — a fully responsive glassmorphism portfolio with animated background, scroll reveals, interactive particles, and a curated project showcase.
-            </p>
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="spot" id="spot" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div id="progress" aria-hidden="true"></div>
+
+  <div class="shell">
+    <!-- SIDEBAR -->
+    <aside class="side">
+      <div class="side-inner">
+        <div class="id-card tilt" id="idCard">
+          <div class="id-photo">
+            <img src="images/portrait.jpg" alt="Karmelie Ann Canasa" class="ph ph-base" draggable="false">
+            <img src="images/portrait-hover.jpg" alt="" aria-hidden="true" class="ph ph-hover" draggable="false">
+            <span class="id-badge"><i class="live"></i> Available</span>
           </div>
-          <div class="tags" style="margin-top:1.2rem;">
-            <span class="tag">HTML</span>
-            <span class="tag blue">CSS</span>
-            <span class="tag pink">JavaScript</span>
-            <span class="tag green">Bootstrap</span>
+          <div class="id-meta">
+            <h1>Karmelie Ann Canasa</h1>
+            <p>Graphic Designer &amp; Software Developer</p>
           </div>
         </div>
-        <div class="feat-right">
-          <div class="feat-preview">
-            <div class="feat-preview-bar">
-              <div class="dot" style="background:#ff5f57;"></div>
-              <div class="dot" style="background:#febc2e;"></div>
-              <div class="dot" style="background:#28c840;"></div>
-              <span style="flex:1;text-align:center;font-size:.7rem;color:rgba(255,255,255,.3);">kareumdev.portfolio</span>
-            </div>
-            <div class="feat-preview-body" style="font-size:.72rem;color:rgba(255,255,255,.4);line-height:1.7;">
-              <div style="color:rgba(192,132,252,.7);margin-bottom:4px;">KareumDev</div>
-              <div>UI Designer · Developer</div>
-              <div style="margin-top:8px;display:flex;gap:6px;">
-                <div style="background:rgba(192,132,252,.15);padding:3px 10px;border-radius:20px;font-size:.68rem;color:rgba(192,132,252,.8);">Résumé</div>
-                <div style="background:rgba(255,255,255,.05);padding:3px 10px;border-radius:20px;font-size:.68rem;">Work ↓</div>
-              </div>
+
+        <nav class="side-nav" id="sideNav" aria-label="Main navigation">
+          <a href="#about" class="active"><span>01</span>About</a>
+          <a href="#projects"><span>02</span>Projects</a>
+          <a href="#designs"><span>03</span>Designs</a>
+          <a href="#skills"><span>04</span>Skills</a>
+          <a href="#contact"><span>05</span>Contact</a>
+        </nav>
+
+        <div class="side-foot">
+          <div class="socials">
+            <a href="https://github.com/stringkarm" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.facebook.com/DailyHappiness" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="mailto:devskareumsupport@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+          <button type="button" class="kbd-btn" id="openPalette"><span>Quick menu</span><kbd>Ctrl</kbd><kbd>K</kbd></button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MOBILE BAR -->
+    <header class="topbar">
+      <a href="#about" class="brand">KareumDev</a>
+      <button type="button" id="openPalette2" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+    </header>
+
+    <main class="main">
+      <!-- ABOUT -->
+      <section id="about" class="block">
+        <p class="kicker"><i class="live"></i> <span id="typed"></span><span class="caret"></span></p>
+        <h2 class="lead">Designing and building things for the web that look <em>sharp</em> and work <em>smart</em>.</h2>
+
+        <div class="bento">
+          <div class="cell cell-bio reveal spot-card">
+            <h3 class="cell-label">About</h3>
+            <p>IT student at <strong>Asian College of Technology</strong> and Graphic Designer at <strong>Responsible Gamers Society</strong> — building full-stack web applications, cohesive visual identities and interactive <strong>3D web</strong> experiences.</p>
+            <div class="row-btns">
+              <button type="button" class="btn btn-dark" disabled aria-disabled="true" title="Résumé download temporarily disabled"><i class="fas fa-lock"></i> Résumé</button>
+              <a href="#projects" class="btn btn-line magnetic">View work <i class="fas fa-arrow-down"></i></a>
             </div>
           </div>
-        </div>
-      </div>
- 
-      <!-- Graphic Design Portfolio -->
-      <div class="glass-card project-card reveal">
-        <div class="proj-top">
-          <div class="proj-icon" style="background:linear-gradient(135deg,rgba(244,114,182,.15),rgba(192,132,252,.1));border-color:rgba(244,114,182,.25);">
-            <i class="fas fa-palette" style="color:#f472b6;"></i>
+          <div class="cell cell-clock reveal spot-card">
+            <h3 class="cell-label">Local time</h3>
+            <div class="clock" id="clock">--:--:--</div>
+            <small>Philippines · GMT+8</small>
           </div>
-          <div class="proj-links">
-            <a href="https://drive.google.com/drive/u/0/folders/1S8WeSnA32-wBBsjKDzlCRgyaWm-nBBsZ" target="_blank" class="proj-link" title="View on Drive">
-              <i class="fab fa-google-drive"></i>
-            </a>
-          </div>
+          <div class="cell cell-stat reveal spot-card"><strong data-count="5">0</strong><span>Live projects</span></div>
+          <div class="cell cell-stat reveal spot-card"><strong data-count="6">0</strong><span>Skill areas</span></div>
+          <div class="cell cell-stat reveal spot-card"><strong data-count="3">0</strong><span>Design tools</span></div>
         </div>
-        <h4 class="proj-title">Graphic Design Portfolio</h4>
-        <p class="proj-desc">Posters, social media assets, and event materials designed for Responsible Gamers Society using Canva, Photoshop, and Inkscape.</p>
-        <div class="tags">
-          <span class="tag pink">Canva</span>
-          <span class="tag pink">Photoshop</span>
-          <span class="tag">Inkscape</span>
-        </div>
-      </div>
- 
-      <!-- Figma UI/UX -->
-      <div class="glass-card project-card reveal">
-        <div class="proj-top">
-          <div class="proj-icon" style="background:linear-gradient(135deg,rgba(96,165,250,.15),rgba(192,132,252,.1));border-color:rgba(96,165,250,.25);">
-            <i class="fab fa-figma" style="color:#60a5fa;"></i>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="block">
+        <div class="head reveal">
+          <div><p class="kicker-sm">02 — Software</p><h2 class="h2">Selected projects</h2></div>
+          <div class="filters" id="filters" role="tablist" aria-label="Filter projects">
+            <button type="button" class="chip on" data-f="all">All</button>
+            <button type="button" class="chip" data-f="3d">3D</button>
+            <button type="button" class="chip" data-f="web">Web app</button>
+            <button type="button" class="chip" data-f="data">Data</button>
           </div>
         </div>
-        <h4 class="proj-title">Figma UI/UX Designs</h4>
-        <p class="proj-desc">Interactive web and mobile app prototypes. Focused on accessibility, clean visual hierarchy, and smooth user flows from wireframe to high-fidelity mockup.</p>
-        <div class="tags">
-          <span class="tag blue">Figma</span>
-          <span class="tag blue">Prototyping</span>
-          <span class="tag">UI/UX</span>
-        </div>
-      </div>
- 
-      <!-- Certification Generator -->
-      <div class="glass-card project-card reveal">
-        <div class="proj-top">
-          <div class="proj-icon" style="background:linear-gradient(135deg,rgba(74,222,128,.12),rgba(96,165,250,.08));border-color:rgba(74,222,128,.2);">
-            <i class="fas fa-certificate" style="color:#4ade80;"></i>
-          </div>
-          <div class="proj-links">
-            <a href="https://github.com/stringkarm/CANASA_CertificationGenerator" target="_blank" class="proj-link" title="GitHub">
-              <i class="fab fa-github"></i>
-            </a>
-          </div>
-        </div>
-        <h4 class="proj-title">Certification Generator</h4>
-        <p class="proj-desc">Automated certificate creation tool — input a name, instantly output a styled PDF certificate. Built with pure HTML, CSS, and vanilla JavaScript.</p>
-        <div class="tags">
-          <span class="tag">HTML</span>
-          <span class="tag blue">CSS</span>
-          <span class="tag pink">JavaScript</span>
-        </div>
-      </div>
- 
-      <!-- Hanging Man Game -->
-      <div class="glass-card project-card reveal">
-        <div class="proj-top">
-          <div class="proj-icon" style="background:linear-gradient(135deg,rgba(192,132,252,.15),rgba(244,114,182,.08));border-color:rgba(192,132,252,.25);">
-            <i class="fas fa-gamepad" style="color:#c084fc;"></i>
-          </div>
-          <div class="proj-links">
-            <a href="https://github.com/stringkarm/Hanging-Man-Game" target="_blank" class="proj-link" title="GitHub">
-              <i class="fab fa-github"></i>
-            </a>
-          </div>
-        </div>
-        <h4 class="proj-title">Hanging Man Game</h4>
-        <p class="proj-desc">Mobile word-guessing game developed for Mobile App Development class. Features animated SVG hangman, category selection, and score tracking.</p>
-        <div class="tags">
-          <span class="tag">C#</span>
-          <span class="tag blue">.NET MAUI</span>
-          <span class="tag green">Mobile</span>
-        </div>
-      </div>
- 
-      <!-- Bills Pay -->
-      <div class="glass-card project-card reveal">
-        <div class="proj-top">
-          <div class="proj-icon" style="background:linear-gradient(135deg,rgba(74,222,128,.12),rgba(192,132,252,.08));border-color:rgba(74,222,128,.2);">
-            <i class="fas fa-wallet" style="color:#4ade80;"></i>
-          </div>
-          <div class="proj-links">
-            <a href="https://github.com/stringkarm/BillsPayProject" target="_blank" class="proj-link" title="GitHub">
-              <i class="fab fa-github"></i>
-            </a>
-          </div>
-        </div>
-        <h4 class="proj-title">Bills Pay Application</h4>
-        <p class="proj-desc">Mobile bill payment management system with real-time balance tracking, payment history, and multi-category billing built with C# and .NET.</p>
-        <div class="tags">
-          <span class="tag">C#</span>
-          <span class="tag blue">.NET</span>
-          <span class="tag green">Mobile</span>
-        </div>
-      </div>
- 
-      <!-- KC University Database -->
-      <div class="glass-card project-card reveal">
-        <div class="proj-top">
-          <div class="proj-icon" style="background:linear-gradient(135deg,rgba(96,165,250,.15),rgba(74,222,128,.08));border-color:rgba(96,165,250,.2);">
-            <i class="fas fa-database" style="color:#60a5fa;"></i>
-          </div>
-          <div class="proj-links">
-            <a href="https://github.com/stringkarm/KCUnivDB" target="_blank" class="proj-link" title="GitHub">
-              <i class="fab fa-github"></i>
-            </a>
-          </div>
-        </div>
-        <h4 class="proj-title">KC University Database</h4>
-        <p class="proj-desc">Database management system for a university — students, courses, and enrollment with full CRUD operations, built with C# front-end and SQL backend.</p>
-        <div class="tags">
-          <span class="tag">C#</span>
-          <span class="tag blue">SQL</span>
-          <span class="tag">Database</span>
-        </div>
-      </div>
- 
-    </div>
-  </div>
-</section>
- 
-<hr class="divider">
- 
-<!-- Skills -->
-<section id="skills">
-  <div class="section-wrap">
-    <div class="section-head reveal">
-      <p class="section-label">Toolkit</p>
-      <h2 class="section-title">Skills & <span class="dim">Expertise</span></h2>
-    </div>
- 
-    <div class="skills-grid">
-      <div class="glass-card skill-card reveal">
-        <div class="skill-icon"><i class="fas fa-palette" style="color:#f472b6;"></i></div>
-        <h4 class="skill-name">UI / UX Design</h4>
-        <p class="skill-tools">Figma · Canva · Adobe Photoshop · Prototyping · Wireframing · Design Systems</p>
-      </div>
-      <div class="glass-card skill-card reveal">
-        <div class="skill-icon"><i class="fas fa-code" style="color:#60a5fa;"></i></div>
-        <h4 class="skill-name">Front-End Development</h4>
-        <p class="skill-tools">HTML5 · CSS3 · JavaScript · Bootstrap · Responsive Design · Animations</p>
-      </div>
-      <div class="glass-card skill-card reveal">
-        <div class="skill-icon"><i class="fas fa-mobile-alt" style="color:#c084fc;"></i></div>
-        <h4 class="skill-name">Mobile Development</h4>
-        <p class="skill-tools">C# · .NET · .NET MAUI · Cross-platform App Development</p>
-      </div>
-      <div class="glass-card skill-card reveal">
-        <div class="skill-icon"><i class="fas fa-pen-nib" style="color:#f472b6;"></i></div>
-        <h4 class="skill-name">Graphic Design</h4>
-        <p class="skill-tools">Canva · Inkscape · Adobe Photoshop · Visual Identity · Social Media Assets</p>
-      </div>
-      <div class="glass-card skill-card reveal">
-        <div class="skill-icon"><i class="fas fa-database" style="color:#4ade80;"></i></div>
-        <h4 class="skill-name">Database & Back-End</h4>
-        <p class="skill-tools">SQL · Database Design · CRUD Operations · C# Backend Integration</p>
-      </div>
-      <div class="glass-card skill-card reveal">
-        <div class="skill-icon"><i class="fas fa-layer-group" style="color:#60a5fa;"></i></div>
-        <h4 class="skill-name">Tools & Workflow</h4>
-        <p class="skill-tools">Git · GitHub · VS Code · Microsoft Office Suite · Agile Basics</p>
-      </div>
-    </div>
-  </div>
-</section>
- 
-<hr class="divider">
- 
-<!-- Contact -->
-<section id="contact">
-  <div class="section-wrap">
-    <div class="contact-grid">
-      <div class="contact-left reveal">
-        <p class="section-label">Get In Touch</p>
-        <h2 class="contact-tagline">Let's build something <span class="gradient-text">great together</span></h2>
-        <p class="contact-sub">
-          Whether it's a design project, a web build, or just a chat about ideas — I'm always open to connect.
-        </p>
-        <div class="contact-methods">
-          <a href="mailto:ccs.karmelieanncanasa@gmail.com" class="contact-method">
-            <div class="cm-icon" style="background:rgba(244,114,182,.1);border:1px solid rgba(244,114,182,.2);">
-              <i class="fas fa-envelope" style="color:#f472b6;font-size:.9rem;"></i>
-            </div>
-            <div>
-              <p class="cm-label">Email</p>
-              <p class="cm-value">ccs.karmelieanncanasa@gmail.com</p>
-            </div>
+
+        <div class="cards" id="cards">
+          <a class="card spot-card reveal" data-cat="3d web" href="https://luhmea.vercel.app" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="no">01</span><i class="fas fa-arrow-up-right-from-square go"></i></div>
+            <h3>Luhmea</h3>
+            <p class="tag">Learn it. Make it. Share it.</p>
+            <p>Culinary &amp; barista 3D learning lab with interactive lessons, cloud persistence and Supabase auth.</p>
+            <div class="chips"><span>React</span><span>Vite</span><span>3D</span><span>Supabase</span></div>
+            <small class="host">luhmea.vercel.app</small>
           </a>
-          <a href="https://github.com/stringkarm" target="_blank" class="contact-method">
-            <div class="cm-icon" style="background:rgba(192,132,252,.1);border:1px solid rgba(192,132,252,.2);">
-              <i class="fab fa-github" style="color:#c084fc;font-size:.9rem;"></i>
-            </div>
-            <div>
-              <p class="cm-label">GitHub</p>
-              <p class="cm-value">@stringkarm</p>
-            </div>
+          <a class="card spot-card reveal" data-cat="web" href="https://heartspace-nu.vercel.app" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="no">02</span><i class="fas fa-arrow-up-right-from-square go"></i></div>
+            <h3>Heartspace</h3>
+            <p class="tag">A softer place to land.</p>
+            <p>Wellness platform with an AI companion, private journaling, anonymous stories and opt-in Match Buddy.</p>
+            <div class="chips"><span>Next.js</span><span>React</span><span>AI</span><span>Tailwind</span></div>
+            <small class="host">heartspace-nu.vercel.app</small>
           </a>
-          <a href="tel:09636902998" class="contact-method">
-            <div class="cm-icon" style="background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.2);">
-              <i class="fas fa-phone" style="color:#60a5fa;font-size:.9rem;"></i>
-            </div>
-            <div>
-              <p class="cm-label">Phone</p>
-              <p class="cm-value">0963 690 2998</p>
-            </div>
+          <a class="card spot-card reveal" data-cat="web data" href="https://stockwise-gilt-tau.vercel.app" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="no">03</span><i class="fas fa-arrow-up-right-from-square go"></i></div>
+            <h3>StockWise</h3>
+            <p class="tag">Inventory &amp; forecasting.</p>
+            <p>Dashboard with real-time stock tracking, low/critical alerts, sales analytics and supplier management.</p>
+            <div class="chips"><span>React</span><span>Vite</span><span>Analytics</span><span>Forecast</span></div>
+            <small class="host">stockwise-gilt-tau.vercel.app</small>
+          </a>
+          <a class="card spot-card reveal" data-cat="3d web" href="https://cinematic-bice-five.vercel.app" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="no">04</span><i class="fas fa-arrow-up-right-from-square go"></i></div>
+            <h3>CINEMATIC</h3>
+            <p class="tag">3D cinema seat reservation.</p>
+            <p>Orbit the auditorium, preview sightlines, switch camera views and reserve showtimes in real time.</p>
+            <div class="chips"><span>React</span><span>Three.js</span><span>WebGL</span><span>Vite</span></div>
+            <small class="host">cinematic-bice-five.vercel.app</small>
           </a>
         </div>
-      </div>
- 
-      <div class="contact-right reveal">
-        <div class="glass-card">
-          <div style="padding:2rem;">
-            <h3 class="contact-form-title">Send a message</h3>
-            <div class="form-row">
-              <label>Name</label>
-              <input type="text" placeholder="Your name">
+
+        <article class="twin reveal" data-cat-twin="3d data">
+          <div class="twin-info">
+            <p class="kicker-sm">05 — Interactive preview</p>
+            <h3>3D Office Digital Twin</h3>
+            <p>Facility monitoring prototype with architectural cutaways, measured room layouts, environmental readouts, lighting toggles and a guided demo tour.</p>
+            <div class="chips"><span>Digital Twin</span><span>3D Web</span><span>Facility UI</span></div>
+            <div class="twin-ctrl">
+              <button type="button" id="twinPrev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+              <button type="button" id="twinNext" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+              <button type="button" id="twinPlayPause" aria-label="Pause"><i class="fas fa-pause"></i></button>
+              <span id="twinCounter">01 / 03</span>
             </div>
-            <div class="form-row">
-              <label>Email</label>
-              <input type="email" placeholder="your@email.com">
-            </div>
-            <div class="form-row">
-              <label>Message</label>
-              <textarea rows="4" placeholder="What's on your mind?"></textarea>
-            </div>
-            <button class="btn-primary" style="width:100%;justify-content:center;display:flex;align-items:center;gap:.5rem;border:none;">
-              <i class="fas fa-paper-plane" style="font-size:.85rem;"></i> Send Message
-            </button>
           </div>
+          <div class="twin-view">
+            <div class="twin-slider" id="twinSlider" tabindex="0" aria-label="Office Twin slideshow">
+              <div class="twin-slide active" data-lightbox-src="images/office-twin.jpg" data-lightbox-title="3D Office Digital Twin — Full View"><img src="images/office-twin.jpg" alt="3D Office Digital Twin full interface"><em>Full 3D model &amp; HUD</em></div>
+              <div class="twin-slide" data-lightbox-src="images/office-twin-rooms.jpg" data-lightbox-title="Room Layouts &amp; Readouts"><img src="images/office-twin-rooms.jpg" alt="Room measurements"><em>Room readouts</em></div>
+              <div class="twin-slide" data-lightbox-src="images/office-twin-utility.jpg" data-lightbox-title="Utility Wing &amp; Facilities"><img src="images/office-twin-utility.jpg" alt="Utility wing"><em>Utility &amp; facilities</em></div>
+            </div>
+            <div class="twin-bar"><i id="twinProgress"></i></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- DESIGNS -->
+      <section id="designs" class="block">
+        <div class="head reveal"><div><p class="kicker-sm">03 — Design</p><h2 class="h2">Visual direction</h2></div><p class="hint">Click an image to zoom.</p></div>
+        <div class="designs">
+          <article class="design spot-card reveal">
+            <button type="button" class="design-img" data-lightbox-src="images/CANVA.png" data-lightbox-title="Graphic Design Portfolio — Canva, Photoshop &amp; Inkscape"><img src="images/CANVA.png" alt="Canva, Photoshop and Inkscape projects"><span><i class="fas fa-expand"></i> Zoom</span></button>
+            <div class="design-body">
+              <h3>Graphic Design Portfolio</h3>
+              <p>Event posters, esports graphics, social assets and vector illustrations for Responsible Gamers Society and personal projects.</p>
+              <div class="chips"><span>Canva</span><span>Photoshop</span><span>Inkscape</span><span>Branding</span></div>
+              <a href="https://drive.google.com/drive/u/0/folders/1S8WeSnA32-wBBsjKDzlCRgyaWm-nBBsZ" target="_blank" rel="noopener noreferrer" class="link">Open Drive portfolio <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </article>
+          <article class="design spot-card reveal">
+            <button type="button" class="design-img" data-lightbox-src="images/FIGMA.png" data-lightbox-title="Figma UI/UX — El Karla Scents, Bone-E Skincare &amp; Monarch Resort"><img src="images/FIGMA.png" alt="Figma prototypes"><span><i class="fas fa-expand"></i> Zoom</span></button>
+            <div class="design-body">
+              <h3>Figma UI/UX Designs</h3>
+              <p>High-fidelity web and mobile prototypes — <em>El Karla Scents</em>, <em>Bone-E Skincare</em> and <em>Monarch Resort</em>.</p>
+              <div class="chips"><span>Figma</span><span>UI/UX</span><span>Prototyping</span><span>Design systems</span></div>
+            </div>
+          </article>
         </div>
-      </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="block">
+        <div class="head reveal"><div><p class="kicker-sm">04 — Capabilities</p><h2 class="h2">Skills &amp; expertise</h2></div><p class="hint">Hover a skill to see it light up.</p></div>
+        <div class="skills">
+          <div class="skill spot-card reveal"><i class="fas fa-code"></i><h3>Software development</h3><p>React · Next.js · Vite · JavaScript · HTML5 · CSS3 · Tailwind · C# · .NET MAUI</p></div>
+          <div class="skill spot-card reveal"><i class="fas fa-palette"></i><h3>Graphic design</h3><p>Canva · Photoshop · Inkscape · Brand identity · Posters · Social assets</p></div>
+          <div class="skill spot-card reveal"><i class="fab fa-figma"></i><h3>UI / UX &amp; 3D web</h3><p>Figma · Prototyping · Wireframing · Design systems · Three.js</p></div>
+          <div class="skill spot-card reveal"><i class="fas fa-mobile-alt"></i><h3>Mobile &amp; apps</h3><p>C# · .NET · .NET MAUI · Cross-platform · Clean architecture</p></div>
+          <div class="skill spot-card reveal"><i class="fas fa-database"></i><h3>Backend &amp; data</h3><p>Supabase · SQL · Database design · CRUD · Auth &amp; REST APIs</p></div>
+          <div class="skill spot-card reveal"><i class="fas fa-layer-group"></i><h3>Tools &amp; workflow</h3><p>Git · GitHub · Vercel · VS Code · Responsive design · MS Office</p></div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="block">
+        <div class="head reveal"><div><p class="kicker-sm">05 — Contact</p><h2 class="h2">Let's work together</h2></div></div>
+        <div class="contact">
+          <div class="contact-list reveal">
+            <p class="muted">Open for software builds, design collaborations, UI/UX concepts and creative web projects.</p>
+            <a href="mailto:devskareumsupport@gmail.com" class="c-item magnetic"><i class="fas fa-envelope"></i><span><small>Email</small>devskareumsupport@gmail.com</span></a>
+            <a href="https://github.com/stringkarm" target="_blank" rel="noopener noreferrer" class="c-item magnetic"><i class="fab fa-github"></i><span><small>GitHub</small>@stringkarm</span></a>
+            <a href="https://www.facebook.com/DailyHappiness" target="_blank" rel="noopener noreferrer" class="c-item magnetic"><i class="fab fa-facebook"></i><span><small>Facebook</small>DailyHappiness</span></a>
+            <a href="tel:09636902998" class="c-item magnetic"><i class="fas fa-phone"></i><span><small>Phone</small>0963 690 2998</span></a>
+          </div>
+          <form id="contactForm" class="form reveal" novalidate>
+            <label for="senderName">Name</label>
+            <input type="text" id="senderName" placeholder="Your name" required>
+            <label for="senderEmail">Email</label>
+            <input type="email" id="senderEmail" placeholder="your@email.com" required>
+            <label for="senderMessage">Message</label>
+            <textarea id="senderMessage" rows="4" placeholder="Tell me what we're building..." required></textarea>
+            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn btn-light magnetic" id="formSubmitBtn"><i class="fas fa-paper-plane"></i> Send message</button>
+          </form>
+        </div>
+      </section>
+
+      <footer>
+        <p>Designed &amp; coded by <strong>Karmelie Ann Canasa</strong> · KareumDev</p>
+        <p>© 2026</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Command palette -->
+  <div class="palette" id="palette" aria-hidden="true">
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Quick menu">
+      <input type="text" id="paletteInput" placeholder="Jump to… (type to filter)" autocomplete="off">
+      <ul id="paletteList"></ul>
+      <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
     </div>
   </div>
-</section>
- 
-<!-- Footer -->
-<footer>
-  <p>Designed & built by <span>Karmelie Ann Canasa</span> · KareumDev · 2025</p>
-</footer>
- 
-<!-- Scroll to top -->
-<button id="scrollTop" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
- 
-<script>
-// Navbar scroll
-const nav = document.getElementById('navbar');
-const scrollBtn = document.getElementById('scrollTop');
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 60) {
-    nav.classList.add('solid');
-    scrollBtn.classList.add('show');
-  } else {
-    nav.classList.remove('solid');
-    scrollBtn.classList.remove('show');
-  }
-});
-scrollBtn.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
- 
-// Scroll reveal
-const revealEls = document.querySelectorAll('.reveal');
-const io = new IntersectionObserver((entries) => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) {
-      setTimeout(() => e.target.classList.add('show'), e.target.dataset.delay || 0);
-    }
-  });
-}, {threshold: 0.12, rootMargin: '0px 0px -60px 0px'});
- 
-revealEls.forEach((el, i) => {
-  el.dataset.delay = (i % 4) * 80;
-  io.observe(el);
-});
- 
-// Floating particles
-const canvas = document.createElement('canvas');
-canvas.style.cssText = 'position:fixed;inset:0;z-index:0;pointer-events:none;';
-document.body.prepend(canvas);
-const ctx = canvas.getContext('2d');
-let W, H, particles = [];
- 
-function resize() {
-  W = canvas.width = window.innerWidth;
-  H = canvas.height = window.innerHeight;
-}
-resize();
-window.addEventListener('resize', resize);
- 
-function initParticles() {
-  particles = Array.from({length: 60}, () => ({
-    x: Math.random() * W,
-    y: Math.random() * H,
-    r: Math.random() * 1.5 + .3,
-    vx: (Math.random() - .5) * .3,
-    vy: (Math.random() - .5) * .3,
-    o: Math.random() * .4 + .05,
-  }));
-}
-initParticles();
- 
-function draw() {
-  ctx.clearRect(0, 0, W, H);
-  particles.forEach(p => {
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(192,132,252,${p.o})`;
-    ctx.fill();
-    p.x += p.vx; p.y += p.vy;
-    if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
-    if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
-  });
-  requestAnimationFrame(draw);
-}
-draw();
- 
-// Smooth scroll nav
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const target = document.querySelector(a.getAttribute('href'));
-    if (target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}); }
-  });
-});
- 
-// Contact form (visual only)
-document.querySelector('.btn-primary[style]').addEventListener('click', function() {
-  const name = document.querySelector('input[type=text]').value;
-  if (!name) return;
-  this.innerHTML = '<i class="fas fa-check" style="font-size:.85rem;"></i> Message Sent!';
-  this.style.background = 'linear-gradient(135deg,#4ade80,#22c55e)';
-  setTimeout(() => {
-    this.innerHTML = '<i class="fas fa-paper-plane" style="font-size:.85rem;"></i> Send Message';
-    this.style.background = '';
-  }, 3000);
-});
-</script>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar"><p id="lightboxCaption"></p><button type="button" id="lightboxClose" aria-label="Close"><i class="fas fa-times"></i></button></div>
+      <div class="lightbox-img-wrap"><img id="lightboxImg" src="" alt=""></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
